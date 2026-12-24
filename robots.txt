@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shri0777.github.io/My-Portfolio/sitemap.xml
