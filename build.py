@@ -217,7 +217,7 @@ def head(r, title, desc, path, extra=""):
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{NAME}, Python backend developer">
+<meta property="og:image:alt" content="{NAME}, Java backend engineering student">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
@@ -268,7 +268,7 @@ def contact_section(r):
       <div class="contact__panel">
         <span class="label"><i class="dot"></i>Let's talk</span>
         <h2 class="h-lg" id="contact-title">Send the role.<br>I'll <em>read</em> it.</h2>
-        <p class="copy">A short email is enough: the team, the role and the dates. I'm looking for internships and placement roles in Python backend work.</p>
+        <p class="copy">A short email is enough: the team, the role and the dates. I'm looking for software engineering internships and entry-level backend roles, with a focus on Java and cloud systems.</p>
         <span class="badge">OPEN TO INTERNSHIPS</span>
         <div class="crow-list">
           <a class="crow" href="mailto:{EMAIL}" data-cursor="Write"><span class="n">01</span><span class="t">Email me</span><span class="v">{EMAIL}</span>{I['arrow']}</a>
@@ -288,7 +288,7 @@ def footer(r, contact=True):
     <div class="frule"></div>
     <div class="fgrid">
       <div class="fid">
-        <p class="frole">Python backend developer · B.Tech student</p>
+        <p class="frole">Java backend engineering · B.Tech CSBS student</p>
         <div class="fdl">
           <div><span class="mono">Based in</span><span>Coimbatore, India</span></div>
           <div><span class="mono">Email</span><a href="mailto:{EMAIL}" data-cursor="Write">{EMAIL}</a></div>
@@ -371,7 +371,7 @@ def home():
         ("Background jobs", "Automation", "Used in AI Content Automater", "Celery and Redis run scheduled campaigns in the background, with a person approving before anything is published.", "Celery · Redis", "work-automation"),
         ("Machine learning", "Data", "Used in Heart Disease Prediction", "scikit-learn pipelines fitted on training data only, so the test set stays honest.", "scikit-learn", "work-ml"),
         ("Docker and CI", "DevOps", "Used in AI Content Automater", "Docker Compose for the app, PostgreSQL and Redis, and GitHub Actions running the tests on every push.", "Docker · GitHub Actions", "work-devops"),
-        ("Always learning", "Learning", "In progress", "Python DSA for placements, how language models work, and AWS Cloud Practitioner prep.", "DSA · LLMs · AWS", "work-learning"),
+        ("Always learning", "Learning", "In progress", "Java DSA, SQL and aptitude for placements; exploring AWS, Linux and DevOps.", "Java · DSA · SQL · AWS", "work-learning"),
     ]
     wrows = []
     for i, (t, cat, meta, desc, tag, img) in enumerate(work):
@@ -393,8 +393,8 @@ def home():
   </div>
   <div class="hero__body">
     <span class="label" data-reveal><i class="dot ok"></i>Open to internships · Coimbatore, India</span>
-    <h1 class="h-xl hero__name split" style="--d:.05s"><span class="line">Shri Menakshi</span> <span class="line">Sundaram V</span> <span class="line accent">Python backend</span> <span class="line accent">developer.</span></h1>
-    <p class="lead hero__intro" data-reveal style="--d:.35s">Third-year B.Tech CSBS student at KGiSL Institute of Technology, Coimbatore. I build Django and Python backends with tests, background jobs and Docker, and I'm preparing for placements through Python DSA.</p>
+    <h1 class="h-xl hero__name split" style="--d:.05s"><span class="line">Shri Menakshi</span> <span class="line">Sundaram V</span> <span class="line accent">Java backend</span> <span class="line accent">engineering.</span></h1>
+    <p class="lead hero__intro" data-reveal style="--d:.35s">Third-year B.Tech CSBS student at KGiSL Institute of Technology, Coimbatore. My projects demonstrate Python/Django backend experience; I'm now focusing on Java, SQL, DSA and cloud engineering for placements.</p>
     <div class="hero__ctas" data-reveal style="--d:.45s">
       <a class="btn btn--solid" href="{r}{CV_PDF}" download data-cursor="Download">Download CV {I['down']}</a>
       <a class="btn" href="mailto:{EMAIL}" data-cursor="Write">Email me</a>
@@ -428,7 +428,7 @@ def home():
     <div class="intro__body">
       <span class="label" data-reveal><i class="dot"></i>In short</span>
       <h2 class="h-lg split" id="short-title">Curious about AI, careful with <em class="accent">backends.</em></h2>
-      <p data-reveal>I got into software through curiosity about AI and language models. Python backend work turned out to be how I build those ideas properly: <span class="hl">designing the data, automating the workflow and shipping something real.</span></p>
+      <p data-reveal>I got into software through curiosity about AI and language models. Backend development is how I build those ideas properly: <span class="hl">designing the data, automating the workflow and shipping something real.</span></p>
       <p data-reveal>Outside code, I'm learning Carnatic vocals and Carnatic violin. I also take on small freelance builds under the name Zettaco.</p>
       <div class="stats" data-reveal>
         <div class="stat"><div class="num">{count(3)}</div><span class="mono">Public projects</span></div>
@@ -459,15 +459,15 @@ def home():
 """
     ld = {
         "@context": "https://schema.org", "@type": "Person", "name": NAME, "url": SITE_URL,
-        "image": SITE_URL + "assets/img/portrait-720.webp", "jobTitle": "Python backend developer (student)",
+        "image": SITE_URL + "assets/img/portrait-720.webp", "jobTitle": "Java backend engineering student",
         "email": "mailto:" + EMAIL,
         "address": {"@type": "PostalAddress", "addressLocality": "Coimbatore", "addressCountry": "IN"},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "KGiSL Institute of Technology"},
-        "knowsAbout": ["Python", "Django", "PostgreSQL", "Celery", "Docker", "scikit-learn"],
+        "knowsAbout": ["Java", "SQL", "Data structures", "Python", "Django", "PostgreSQL", "Docker", "Cloud computing"],
         "sameAs": [GITHUB, LINKEDIN],
     }
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n'
-    return page(r, f"{NAME} · Python backend developer", "Third-year B.Tech CSBS student in Coimbatore building tested Django and Python backends. Open to internships.", "", "", main, home=True, extra_head=extra)
+    return page(r, f"{NAME} · Java backend engineering student", "Third-year B.Tech CSBS student with Python/Django project experience, now focused on Java, SQL, cloud and DevOps. Open to internships.", "", "", main, home=True, extra_head=extra)
 
 # ------------------------------------------------------------------ journey
 def journey():
@@ -475,8 +475,8 @@ def journey():
     entries = [
         ("2024 to now", "KGiSL Institute of Technology", "B.Tech, Computer Science and Business Systems", "Coimbatore",
          "Third year of a four-year degree, graduating in 2028.",
-         ["Computer science taught alongside business systems", "Preparing for placements with Python DSA", "Built three tested projects alongside coursework"],
-         ["CSBS", "Python", "DSA"], ["ai-content-automater", "heart-disease-prediction", "findit"], "Built during these years"),
+         ["Computer science taught alongside business systems", "Preparing for placements with Java DSA, SQL and aptitude", "Built three tested projects alongside coursework"],
+         ["CSBS", "Java", "DSA", "SQL"], ["ai-content-automater", "heart-disease-prediction", "findit"], "Built during these years"),
         ("2026", "AI Content Automater", "Django content pipeline", "Personal project",
          "Research, drafting, review and publishing in one Django workflow, with a human approval step before anything goes live.",
          ["409 automated tests, run by GitHub Actions", "Automatic corrections stop after two; a person decides the rest", "Platform credentials encrypted at rest with Fernet"],
@@ -591,8 +591,8 @@ def project(p, nxt):
 def writing():
     r = "../"
     topics = [
-        ("DSA", "work-learning-thumb", "Python DSA, one pattern at a time", "Notes from placement prep: the problem patterns I practise and how I approach them in Python."),
-        ("LLMs", "work-ml-thumb", "Learning how language models work", "What I learn as I work towards building a small language model of my own."),
+        ("DSA", "work-learning-thumb", "Java DSA, one pattern at a time", "Notes from placement prep: Java implementations, problem-solving patterns and complexity analysis."),
+        ("Backend", "work-ml-thumb", "Backend engineering notes", "Explaining SQL, API design, testing and Java backend concepts as I study them."),
         ("AWS", "work-devops-thumb", "Studying for AWS Cloud Practitioner", "Notes on the way to the exam, written for other students starting out."),
     ]
     cards = "".join(f"""<article class="wcard" data-cursor="Soon" data-reveal style="--d:{i*0.08:.2f}s">
@@ -604,7 +604,7 @@ def writing():
   <div class="page-head">
     <div><span class="label" data-reveal>Writing</span>
       <h1 class="h-lg split">Notes from <em class="accent">learning</em> in public.</h1>
-      <p class="lead" data-reveal>Short notes on what I'm studying right now: data structures and algorithms in Python, how language models work, and AWS. The first ones are being written.</p></div>
+      <p class="lead" data-reveal>Short notes on what I'm studying right now: data structures and algorithms in Java, SQL, and AWS fundamentals. The first ones are being written.</p></div>
     <div class="statcard" data-reveal>
       <div><div class="num"><span>{count(3)}</span></div><div class="lbl">topics</div></div>
       <div><div class="num">DSA</div><div class="lbl">first up</div></div>
@@ -613,7 +613,7 @@ def writing():
   </div>
   <div class="wgrid">{cards}</div>
 </div></section>"""
-    return page(r, f"Writing · {NAME}", "Learning-in-public notes on Python DSA, language models and AWS Cloud Practitioner prep.", "writing/", "Writing", main)
+    return page(r, f"Writing · {NAME}", "Learning-in-public notes on Java DSA, backend fundamentals and AWS preparation.", "writing/", "Writing", main)
 
 # ------------------------------------------------------------------ about
 def about():
@@ -637,7 +637,7 @@ def about():
         <li data-reveal><span class="mono">2024</span><h3>Started at KGiSL</h3><p>Joined the B.Tech in Computer Science and Business Systems at KGiSL Institute of Technology, Coimbatore.</p></li>
         <li data-reveal><span class="mono">2025</span><h3>Learning past the syllabus</h3><p>Completed NPTEL's Digital Marketing in the AI Era with a final score of 85%.</p></li>
         <li data-reveal><span class="mono">2026</span><h3>Three public projects</h3><p>FindIt, Heart Disease Prediction and AI Content Automater, each with its own tests and a README that explains how to run it.</p></li>
-        <li data-reveal><span class="mono">Now</span><h3>Placements, LLMs and AWS</h3><p>Python DSA for placements, learning how language models work, and preparing for AWS Cloud Practitioner.</p></li>
+        <li data-reveal><span class="mono">Now</span><h3>Java placements and cloud fundamentals</h3><p>Preparing through college training, Java DSA, SQL, aptitude and coding practice, alongside AWS and DevOps foundations.</p></li>
       </ol></div>
     </div>
     <div class="ab-pics">
@@ -677,7 +677,7 @@ def about():
   </div>
   <a class="link-arrow" href="{r}resume/" style="margin-top:26px" data-cursor="Open">See the resume {I['arrow']}</a></div>
 </div></section>"""
-    return page(r, f"About · {NAME}", "Why I build backends, how I work, and what I'm learning: Python, Django, testing and AWS.", "about/", "About", main)
+    return page(r, f"About · {NAME}", "Backend project experience in Python/Django, with current learning in Java, SQL, cloud and DevOps.", "about/", "About", main)
 
 # ------------------------------------------------------------------ resume
 def resume_html(r):
@@ -686,10 +686,10 @@ def resume_html(r):
         return f'<div class="item"><span class="when">{when}</span><div><span class="serif">{title}</span> <span class="sub">{sub}</span>{"<ul>" + b + "</ul>" if b else ""}</div></div>'
     return f"""<article class="cv" aria-label="Resume">
   <div class="cv__top">
-    <div><h1>{NAME}</h1><div class="role">Python backend developer · B.Tech CSBS student</div></div>
+    <div><h1>{NAME}</h1><div class="role">Java backend engineering · B.Tech CSBS student</div></div>
     <div class="contactb"><span class="mono">Contact</span><br>{EMAIL}<br>Coimbatore, India<br>github.com/Shri0777<br>linkedin.com/in/shri-menakshi-sundaram-v-747935314</div>
   </div>
-  <p class="obj">Third-year B.Tech CSBS student seeking a Python backend internship. Builds tested Django applications with background jobs, PostgreSQL and Docker, with three public projects and {TOTAL_TESTS} automated tests between them. Ready to contribute careful, well-tested code to a backend team.</p>
+  <p class="obj">Third-year B.Tech CSBS student seeking a software engineering or Java backend internship. Building skills in Java, DSA and SQL, supported by hands-on Python/Django project experience, testing, PostgreSQL and Docker. Ready to learn, contribute and write reliable code.</p>
   <h2>Projects</h2>
   {item("2026", "AI Content Automater", "· Django 5.1, PostgreSQL, Celery, Redis, Docker", ["Built a research, draft, review, approve and publish workflow with a human approval gate and at most two automatic corrections.", "Stored every edit as an immutable version; encrypted platform credentials at rest with Fernet.", "Wrote 409 automated tests, run by GitHub Actions on every push."])}
   {item("2026", "Heart Disease Prediction", "· scikit-learn, XGBoost, Streamlit", ["Compared Logistic Regression, Decision Tree and XGBoost on 303 records using leakage-free pipelines.", "Best ROC-AUC 0.967 (Logistic Regression); best accuracy 91.8% (XGBoost).", "Streamlit dashboard for single and batch predictions; 21 automated tests."])}
@@ -707,10 +707,10 @@ def resume_html(r):
     <div>
       <h2>Skills</h2>
       <div class="skills">
-        <div><span class="mono">Languages</span><span>Python, SQL</span></div>
-        <div><span class="mono">Backend</span><span>Django, PostgreSQL, SQLite, Celery, Redis</span></div>
-        <div><span class="mono">Data</span><span>pandas, scikit-learn, XGBoost, Streamlit</span></div>
-        <div><span class="mono">Tools</span><span>Git, GitHub Actions, Docker, Linux</span></div>
+        <div><span class="mono">Languages</span><span>Java (learning), Python, SQL</span></div>
+        <div><span class="mono">Backend</span><span>Django, PostgreSQL, SQLite, Celery, Redis; Spring Boot (learning)</span></div>
+        <div><span class="mono">Core</span><span>OOP, DSA in Java (learning), SQL queries, REST fundamentals</span></div>
+        <div><span class="mono">Tools</span><span>Git, GitHub Actions, Docker, Linux; AWS (learning)</span></div>
       </div>
       <h2>Languages</h2>
       <div class="skills"><div><span class="mono">Spoken</span><span>Tamil, English</span></div></div>
@@ -725,7 +725,7 @@ def resume():
   <div class="cvbar" data-reveal><button class="btn btn--solid btn--sm" type="button" data-print data-cursor="Print">Print / Save as PDF {I['down']}</button><a class="btn btn--sm" href="{r}" data-cursor="Back">Back</a></div>
   {resume_html(r)}
 </div></section>"""
-    return page(r, f"Resume · {NAME}", f"One-page resume of {NAME}: Python backend developer and B.Tech CSBS student.", "resume/", "", main, contact=False)
+    return page(r, f"Resume · {NAME}", f"One-page resume of {NAME}: Java backend engineering student with Python/Django project experience.", "resume/", "", main, contact=False)
 
 # ------------------------------------------------------------------ 404
 def not_found():
